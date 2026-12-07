@@ -1,18 +1,19 @@
 # application: mrjones-homepage
-# version: 1
-runtime: python27
-api_version: 1
-threadsafe: true
-
+# Static-only site: every URL matches a static handler, so no Python code runs.
+runtime: python313
 
 handlers:
 - url: /
   static_files: site/index.html
   upload: site/index.html
+  secure: always
 
-- url: /oauth-go/
+- url: /oauth-go/?
   static_files: site/oauth-go/index.html
   upload: site/oauth-go/index.html
+  secure: always
 
-- url: /*
-  static_dir: site
+- url: /(.+)
+  static_files: site/\1
+  upload: site/(.+)
+  secure: always
